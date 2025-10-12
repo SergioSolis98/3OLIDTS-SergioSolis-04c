@@ -18,7 +18,7 @@ namespace _3OLIDTS_SergioSolis_04c
     public partial class Form1 : Form
     {
         //Datos de conexion a MySQL(XAMPP)
-        string conexionSQL = "Server=localhost;Port=3306;Database=formulario3oo;Uid=root;Pwd=root;";
+        string conexionSQL = "Server=localhost;Port=3306;Database=formulario3oo;Uid=root;Pwd=;";
         //Metodo para ingresar registros a la base de datos
         public Form1()
         {
@@ -36,15 +36,15 @@ namespace _3OLIDTS_SergioSolis_04c
             using (MySqlConnection conection = new MySqlConnection(conexionSQL))
             {
                 conection.Open();
-                string query = "INSERT INTO usuarios (nombre, apellidos, edad, estatura, telefono, genero) " +
-                    "VALUES (@nombre, @apellidos, @edad, @estatura, @telefono, @genero)";
-                using (MySqlCommand command = new MySqlCommand(query, conection))
+                string insertQuery = "INSERT INTO registro (nombre, apellidos, telefono, estatura, edad, genero) " +
+                    "VALUES (@nombre, @apellidos, @telefono, @estatura, @edad, @genero)";
+                using (MySqlCommand command = new MySqlCommand(insertQuery, conection))
                 {
                     command.Parameters.AddWithValue("@nombre", nombre);
                     command.Parameters.AddWithValue("@apellidos", apellidos);
-                    command.Parameters.AddWithValue("@edad", edad);
-                    command.Parameters.AddWithValue("@estatura", estatura);
                     command.Parameters.AddWithValue("@telefono", telefono);
+                    command.Parameters.AddWithValue("@estatura", estatura);
+                    command.Parameters.AddWithValue("@edad", edad);
                     command.Parameters.AddWithValue("@genero", genero);
 
                     command.ExecuteNonQuery();
